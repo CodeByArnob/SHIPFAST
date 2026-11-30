@@ -1,0 +1,50 @@
+[package]
+name = "shipfast"
+version = "0.1.0"
+description = "SHIPFAST — Open-source AI-native software development and delivery workspace"
+authors = ["Arnob"]
+license = "MIT"
+repository = "https://github.com/CodeByArnob/SHIPFAST"
+homepage = "https://github.com/CodeByArnob/SHIPFAST"
+readme = "../README.md"
+keywords = ["tauri", "ai", "developer-tools", "sqlite", "automation"]
+categories = ["development-tools"]
+edition = "2021"
+
+[lib]
+name = "shipfastcore"
+crate-type = ["staticlib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-dialog = { version = "2.8.4", default-features = false }
+tauri-plugin-opener = "2.7.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.54", features = ["full"] }
+rusqlite = { version = "0.38.0", features = ["bundled"] }
+portable-pty = "0.9.0"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset", "http2", "system-proxy", "json", "stream"] }
+futures-util = "0.3"
+uuid = { version = "1.29", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.13"
+sha2 = "0.11"
+ignore = "0.4"
+dirs = "6.0"
+thiserror = "2.0"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3.6.3", features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6.3", features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6.3", features = ["sync-secret-service"] }
+
+[dev-dependencies]
+tempfile = "3.20"

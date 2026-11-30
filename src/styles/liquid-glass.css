@@ -1,0 +1,100 @@
+.glass-surface {
+  background: var(--surface-glass-1);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass-sm);
+  backdrop-filter: blur(var(--glass-blur-md)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(145%);
+}
+
+.glass-surface-elevated {
+  background: var(--surface-glass-2);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass-md), var(--shadow-ambient);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(155%);
+}
+
+.glass-surface-modal {
+  background: var(--surface-glass-3);
+  border: 1px solid var(--border-specular);
+  box-shadow: var(--shadow-glass-lg), var(--shadow-ambient);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
+}
+
+.glass-edge-top {
+  position: relative;
+}
+
+.glass-edge-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-specular), transparent);
+  pointer-events: none;
+}
+
+.ambient-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(900px 520px at 14% -8%, var(--bg-ambient-1), transparent 65%),
+    radial-gradient(760px 460px at 88% 8%, var(--bg-ambient-2), transparent 60%),
+    radial-gradient(640px 420px at 50% 105%, var(--bg-ambient-3), transparent 65%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+}
+
+/* Custom Sleek Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Skeleton Shimmer */
+@keyframes glass-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-hover) 25%,
+    rgba(148, 163, 184, 0.16) 50%,
+    var(--surface-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: glass-shimmer 1.6s infinite linear;
+}

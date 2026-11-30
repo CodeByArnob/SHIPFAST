@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new capability or UX improvement for SHIPFAST
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: What engineering workflow friction does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected behavior, UI interaction, or backend capability.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & Safety Considerations
+      description: Does this feature touch command execution, credentials, Git remotes, or external APIs?

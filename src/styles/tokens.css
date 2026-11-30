@@ -1,0 +1,215 @@
+:root {
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", "Fira Code", Consolas, monospace;
+
+  /* Spacing & Radius System */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation & Specular Shadows */
+  --shadow-glass-sm: 0 4px 16px rgba(2, 6, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-glass-md: 0 12px 34px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --shadow-glass-lg: 0 24px 60px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-ambient: 0 0 40px rgba(99, 102, 241, 0.12);
+
+  /* Motion Timing */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 340ms;
+
+  /* Blur Levels */
+  --glass-blur-sm: 12px;
+  --glass-blur-md: 20px;
+  --glass-blur-lg: 28px;
+}
+
+/* =========================================================================
+   MIDNIGHT GLASS (Default Dark Theme)
+   Deep obsidian-midnight canvas, translucent slate glass, soft indigo light
+   ========================================================================= */
+:root,
+[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --bg-canvas: #060913;
+  --bg-canvas-elevated: #0b1020;
+  --bg-ambient-1: rgba(99, 102, 241, 0.14);
+  --bg-ambient-2: rgba(139, 92, 246, 0.10);
+  --bg-ambient-3: rgba(59, 130, 246, 0.08);
+
+  --surface-glass-1: rgba(14, 20, 36, 0.62);
+  --surface-glass-2: rgba(20, 28, 49, 0.72);
+  --surface-glass-3: rgba(28, 39, 66, 0.80);
+  --surface-solid: #0f1628;
+  --surface-hover: rgba(148, 163, 184, 0.09);
+  --surface-active: rgba(99, 102, 241, 0.18);
+  --surface-input: rgba(8, 12, 24, 0.72);
+  --surface-code: rgba(5, 8, 17, 0.86);
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-specular: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(129, 140, 248, 0.75);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #b4c0d4;
+  --text-muted: #7b89a3;
+  --text-on-accent: #ffffff;
+
+  --accent-indigo: #6366f1;
+  --accent-indigo-soft: rgba(99, 102, 241, 0.16);
+  --accent-violet: #8b5cf6;
+  --accent-blue: #3b82f6;
+
+  --status-success: #10b981;
+  --status-success-soft: rgba(16, 185, 129, 0.15);
+  --status-warning: #f59e0b;
+  --status-warning-soft: rgba(245, 158, 11, 0.15);
+  --status-danger: #ef4444;
+  --status-danger-soft: rgba(239, 68, 68, 0.15);
+  --status-info: #38bdf8;
+  --status-info-soft: rgba(56, 189, 248, 0.15);
+}
+
+/* =========================================================================
+   DAYLIGHT GLASS (Genuinely Readable Light Theme)
+   Crisp frosted alabaster surfaces with high-contrast slate ink
+   ========================================================================= */
+[data-theme="daylight"] {
+  color-scheme: light;
+
+  --bg-canvas: #edf2f8;
+  --bg-canvas-elevated: #f8fafc;
+  --bg-ambient-1: rgba(99, 102, 241, 0.08);
+  --bg-ambient-2: rgba(59, 130, 246, 0.07);
+  --bg-ambient-3: rgba(139, 92, 246, 0.05);
+
+  --surface-glass-1: rgba(255, 255, 255, 0.74);
+  --surface-glass-2: rgba(255, 255, 255, 0.86);
+  --surface-glass-3: rgba(248, 250, 252, 0.94);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(15, 23, 42, 0.05);
+  --surface-active: rgba(79, 70, 229, 0.11);
+  --surface-input: rgba(255, 255, 255, 0.92);
+  --surface-code: #f1f5f9;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-glass: rgba(15, 23, 42, 0.11);
+  --border-specular: rgba(255, 255, 255, 0.85);
+  --border-focus: rgba(79, 70, 229, 0.75);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+  --text-on-accent: #ffffff;
+
+  --accent-indigo: #4f46e5;
+  --accent-indigo-soft: rgba(79, 70, 229, 0.12);
+  --accent-violet: #7c3aed;
+  --accent-blue: #2563eb;
+
+  --status-success: #059669;
+  --status-success-soft: rgba(5, 150, 105, 0.12);
+  --status-warning: #d97706;
+  --status-warning-soft: rgba(217, 119, 6, 0.12);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.12);
+  --status-info: #0284c7;
+  --status-info-soft: rgba(2, 132, 199, 0.12);
+
+  --shadow-glass-sm: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-glass-md: 0 12px 32px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-glass-lg: 0 24px 56px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-ambient: 0 0 36px rgba(79, 70, 229, 0.07);
+}
+
+/* =========================================================================
+   HIGH CONTRAST (Accessible WCAG AAA Mode)
+   Sharp boundaries, zero low-contrast haze, crisp focus rings
+   ========================================================================= */
+[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --bg-canvas: #000000;
+  --bg-canvas-elevated: #0a0a0a;
+  --bg-ambient-1: transparent;
+  --bg-ambient-2: transparent;
+  --bg-ambient-3: transparent;
+
+  --surface-glass-1: #0b0b0f;
+  --surface-glass-2: #12121a;
+  --surface-glass-3: #181822;
+  --surface-solid: #0f0f14;
+  --surface-hover: #1e293b;
+  --surface-active: #312e81;
+  --surface-input: #050507;
+  --surface-code: #050507;
+
+  --border-subtle: #475569;
+  --border-glass: #94a3b8;
+  --border-specular: #cbd5e1;
+  --border-focus: #facc15;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-on-accent: #ffffff;
+
+  --accent-indigo: #818cf8;
+  --accent-indigo-soft: rgba(129, 140, 248, 0.25);
+  --accent-violet: #a78bfa;
+  --accent-blue: #60a5fa;
+
+  --status-success: #34d399;
+  --status-success-soft: rgba(52, 211, 153, 0.22);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.22);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(248, 113, 113, 0.22);
+  --status-info: #38bdf8;
+  --status-info-soft: rgba(56, 189, 248, 0.22);
+
+  --glass-blur-sm: 0px;
+  --glass-blur-md: 0px;
+  --glass-blur-lg: 0px;
+  --shadow-glass-sm: 0 0 0 1px #64748b;
+  --shadow-glass-md: 0 0 0 1px #94a3b8;
+  --shadow-glass-lg: 0 0 0 2px #cbd5e1;
+  --shadow-ambient: none;
+}
+
+/* =========================================================================
+   REDUCED TRANSPARENCY OVERRIDE
+   Replaces frosted translucency with crisp opaque layered surfaces
+   ========================================================================= */
+[data-reduced-transparency="true"] {
+  --glass-blur-sm: 0px;
+  --glass-blur-md: 0px;
+  --glass-blur-lg: 0px;
+}
+
+[data-reduced-transparency="true"][data-theme="midnight"] {
+  --surface-glass-1: #0c1222;
+  --surface-glass-2: #121a2f;
+  --surface-glass-3: #18223d;
+  --surface-input: #090e1b;
+}
+
+[data-reduced-transparency="true"][data-theme="daylight"] {
+  --surface-glass-1: #ffffff;
+  --surface-glass-2: #f8fafc;
+  --surface-glass-3: #f1f5f9;
+  --surface-input: #ffffff;
+}
+
+[data-reduced-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
