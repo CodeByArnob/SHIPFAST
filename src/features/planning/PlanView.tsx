@@ -600,7 +600,7 @@ export function PlanView({ project }: { project: Project | null }) {
                                   };
                                   setDraft({ ...draft, tasks: next });
                                 }}
-                                className="hover:text-white cursor-pointer"
+                                className="hover:text-[var(--text-primary)] cursor-pointer"
                               >
                                 ×
                               </button>

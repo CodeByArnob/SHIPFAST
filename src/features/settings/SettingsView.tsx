@@ -444,7 +444,7 @@ export function SettingsView() {
                                   loadForEdit(p);
                                   setProvModel(m);
                                 }}
-                                className="px-1.5 py-0.5 rounded bg-black/20 font-mono text-[10px] hover:underline cursor-pointer"
+                                className="px-1.5 py-0.5 rounded bg-[var(--surface-code)] border border-[var(--border-subtle)] font-mono text-[10px] hover:underline cursor-pointer"
                               >
                                 {m}
                               </button>

@@ -409,7 +409,7 @@ export function GitView({ project }: { project: Project | null }) {
                         e.stopPropagation();
                         openFileInWorkspace(f.path);
                       }}
-                      className="p-0.5 text-[var(--status-danger)] hover:text-white"
+                      className="p-0.5 text-[var(--status-danger)] hover:text-[var(--text-primary)]"
                     >
                       <ExternalLink className="w-3 h-3" />
                     </button>

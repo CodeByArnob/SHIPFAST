@@ -52,7 +52,7 @@ export function ApprovalDrawer() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end glass-backdrop backdrop-blur-[3px]"
           onClick={() => setOpen(false)}
         >
           <motion.aside

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHIPFAST — AI-Native Software Engineering & Delivery Desktop Workspace</title>
+    <meta
+      name="description"
+      content="Download SHIPFAST for Windows. Open-source, local-first AI software engineering desktop workspace built with Tauri 2, Rust, React 19, TypeScript, and SQLite."
+    />
+    <meta
+      name="keywords"
+      content="SHIPFAST, AI IDE, Tauri 2, Rust, Windows installer, local-first developer workspace, autonomous coding agents, visual workflows, open source"
+    />
+    <meta name="author" content="Arnob" />
+    <meta name="theme-color" content="#060913" />
+    <link rel="canonical" href="https://codebyarnob.github.io/SHIPFAST/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SHIPFAST" />
+    <meta property="og:title" content="SHIPFAST — Plan, Build, Verify & Ship Software with AI" />
+    <meta
+      property="og:description"
+      content="Open-source local-first desktop workspace combining Monaco, PTY terminal, BYO AI keyring vault, 6 autonomous agent roles, real verification gates, native Git, and visual DAG workflows."
+    />
+    <meta property="og:url" content="https://codebyarnob.github.io/SHIPFAST/" />
+    <meta
+      property="og:image"
+      content="https://codebyarnob.github.io/SHIPFAST/assets/media/01-dashboard.png"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHIPFAST — Download for Windows" />
+    <meta
+      name="twitter:description"
+      content="Open-source, local-first AI engineering studio built with Tauri 2, Rust, React 19, and SQLite."
+    />
+    <meta
+      name="twitter:image"
+      content="https://codebyarnob.github.io/SHIPFAST/assets/media/01-dashboard.png"
+    />
+
+    <link rel="icon" type="image/x-icon" href="./assets/brand/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="./assets/brand/shipfast-logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SHIPFAST",
+        "operatingSystem": "Windows 10, Windows 11, Linux, macOS",
+        "applicationCategory": "DeveloperApplication",
+        "license": "https://github.com/CodeByArnob/SHIPFAST/blob/main/LICENSE",
+        "url": "https://codebyarnob.github.io/SHIPFAST/",
+        "downloadUrl": "https://github.com/CodeByArnob/SHIPFAST/releases/latest/download/SHIPFAST-windows-x64-setup.exe",
+        "softwareVersion": "0.1.0",
+        "author": {
+          "@type": "Person",
+          "name": "Arnob"
+        },
+        "description": "Open-source local-first AI-native software engineering and delivery desktop workspace."
+      }
+    </script>
+  </head>
+  <body>
+    <div class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="site-header glass-nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="SHIPFAST Home">
+          <img
+            src="./assets/brand/shipfast-logo.png"
+            alt="SHIPFAST Logo"
+            class="brand-logo"
+            width="32"
+            height="32"
+          />
+          <span class="brand-text">
+            <strong>SHIPFAST</strong>
+            <span>AI Engineering Studio</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#install">Install &amp; Security</a>
+          <a href="#changelog">Changelog</a>
+          <a
+            href="https://github.com/CodeByArnob/SHIPFAST"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn btn-ghost btn-sm"
+            aria-label="Toggle Light and Dark theme"
+            title="Switch between Midnight Glass and Daylight Glass"
+          >
+            <span id="theme-icon" aria-hidden="true">☀</span>
+            <span id="theme-label">Daylight</span>
+          </button>
+          <a
+            id="nav-download-btn"
+            class="btn btn-primary btn-sm"
+            href="https://github.com/CodeByArnob/SHIPFAST/releases/latest/download/SHIPFAST-windows-x64-setup.exe"
+          >
+            Download .exe
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero container">
+        <div class="hero-copy">
+          <div class="hero-badge-row">
+            <span class="pill pill-accent">
+              <span class="dot"></span>
+              <span id="hero-version-pill">Latest Stable Release</span>
+            </span>
+            <span class="pill">Open Source • MIT License</span>
+            <span class="pill">Local-First SQLite + OS Keyring</span>
+          </div>
+
+          <h1 class="hero-title">
+            Plan intelligently.<br />
+            Build autonomously.<br />
+            <span class="gradient-text">Verify everything.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            SHIPFAST is an open-source, local-first AI software engineering and delivery workspace
+            built with <strong>Tauri 2</strong>, <strong>Rust</strong>, <strong>React 19</strong>,
+            and <strong>SQLite</strong>. Code with Monaco and native PTY terminals, coordinate
+            6 specialized agents, run real verification suites, and ship verified releases cleanly.
+          </p>
+
+          <!-- Primary Windows Installer Download Card -->
+          <div class="download-panel glass-card">
+            <div class="download-main">
+              <a
+                id="hero-download-btn"
+                class="btn btn-primary btn-lg download-cta"
+                href="https://github.com/CodeByArnob/SHIPFAST/releases/latest/download/SHIPFAST-windows-x64-setup.exe"
+              >
+                <svg class="win-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M3 4.5 11.2 3.3v8.2H3V4.5Zm9.3-1.4L21 2v9.5h-8.7V3.1ZM3 12.6h8.2v8.1L3 19.5v-6.9Zm9.3 0H21V22l-8.7-1.2v-8.2Z"
+                  />
+                </svg>
+                <span>Download for Windows</span>
+              </a>
+
+              <div class="download-links-secondary">
+                <a
+                  id="checksum-link"
+                  href="https://github.com/CodeByArnob/SHIPFAST/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  SHA-256 Checksums
+                </a>
+                <span class="sep">•</span>
+                <a
+                  id="all-releases-link"
+                  href="https://github.com/CodeByArnob/SHIPFAST/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  All Releases
+                </a>
+                <span class="sep">•</span>
+                <a href="#install" class="text-link">Install Guide</a>
+              </div>
+            </div>
+
+            <div class="release-telemetry" id="release-telemetry">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Version</span>
+                <strong id="meta-version">v0.1.0</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Installer Asset</span>
+                <strong id="meta-asset" class="mono">SHIPFAST-windows-x64-setup.exe</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Architecture</span>
+                <strong>Windows 10 / 11 (x64)</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Size / Published</span>
+                <strong id="meta-size-date">Verified via GitHub Releases</strong>
+              </div>
+            </div>
+
+            <div id="other-platform-assets" class="other-assets" hidden></div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Preview -->
+        <div class="hero-visual glass-card">
+          <div class="preview-toolbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Preview mode">
+              <button
+                type="button"
+                class="preview-tab active"
+                data-preview="midnight"
+                aria-selected="true"
+              >
+                Midnight Glass
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                data-preview="daylight"
+                aria-selected="false"
+              >
+                Daylight Glass
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                data-preview="demo"
+                aria-selected="false"
+              >
+                Walkthrough GIF
+              </button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <img
+              id="hero-preview-img"
+              src="./assets/media/01-dashboard.png"
+              alt="SHIPFAST Desktop Command Center"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Trust Bar -->
+      <section class="container specs-strip">
+        <div class="spec-chip glass-card">
+          <span class="spec-kicker">Core Runtime</span>
+          <strong>Rust Native Engine + SQLite WAL</strong>
+        </div>
+        <div class="spec-chip glass-card">
+          <span class="spec-kicker">Desktop UI</span>
+          <strong>Tauri 2 • React 19 • Liquid Glass</strong>
+        </div>
+        <div class="spec-chip glass-card">
+          <span class="spec-kicker">Credentials</span>
+          <strong>OS Credential Manager (BYO Keys)</strong>
+        </div>
+        <div class="spec-chip glass-card">
+          <span class="spec-kicker">Verification</span>
+          <strong>Real Exit Codes + SHA-256 Audits</strong>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="section container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built For Real Engineering</span>
+          <h2>One cohesive desktop workspace from spec to ship</h2>
+          <p>
+            No browser toys, hardcoded API keys, or simulated metrics. Every module talks to your
+            actual local repository through Rust-enforced safety boundaries.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card glass-card">
+            <h3>Workspace, Monaco &amp; PTY Shell</h3>
+            <p>
+              Open local folders, scaffold starters, or clone Git repos with automatic stack
+              detection, <code>.gitignore</code>-aware indexing, local Monaco tabs, and persistent
+              <code>portable-pty</code> terminal sessions.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <h3>Modular BYO AI Studio</h3>
+            <p>
+              Connect OpenAI, Anthropic, Google Gemini, local Ollama, or OpenAI-compatible
+              endpoints. Secrets stay isolated inside your OS Keyring with live SSE/NDJSON
+              streaming and pinned context files.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <h3>Planning &amp; Structural Diffs</h3>
+            <p>
+              Maintain Markdown specifications and architecture plans, manage dependency-linked
+              milestones and acceptance criteria, generate or revise plans with AI, and inspect
+              version diffs.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <h3>6 Autonomous Agent Roles</h3>
+            <p>
+              Planner, Developer, QA, Reviewer, Security, and Documentation execute real tools
+              with pre-edit file checkpoints, 1-click rollback, pause/resume/retry, and explicit
+              human approval gates.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <h3>Evidence-Backed Verification</h3>
+            <p>
+              Runs your real typecheck, lint, test, and build scripts, parses diagnostics directly
+              to Monaco lines, and performs built-in static secret and unsafe-pattern analysis.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <h3>Native Git &amp; Visual Workflows</h3>
+            <p>
+              Inspect porcelain-v2 status, diffs, stashes, branches, and tags alongside an
+              interactive drag-and-drop React Flow DAG pipeline with conditional routing and
+              approval pauses.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Screenshots Gallery -->
+      <section id="screenshots" class="section container">
+        <div class="section-header">
+          <span class="section-eyebrow">Genuine Application Screenshots</span>
+          <h2>Captured directly from SHIPFAST Desktop</h2>
+          <p>Click any screenshot to inspect full-resolution UI details in both dark and light themes.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-item glass-card" data-full="./assets/media/01-dashboard.png" data-caption="Dashboard — Midnight Glass Command Center">
+            <img src="./assets/media/01-dashboard.png" alt="SHIPFAST Midnight Glass Dashboard" loading="lazy" />
+            <figcaption>Dashboard — Midnight Glass</figcaption>
+          </figure>
+          <figure class="gallery-item glass-card" data-full="./assets/media/07-daylight-theme.png" data-caption="Dashboard — Daylight Glass (iOS Liquid Glass Light)">
+            <img src="./assets/media/07-daylight-theme.png" alt="SHIPFAST Daylight Glass Dashboard" loading="lazy" />
+            <figcaption>Dashboard — Daylight Glass</figcaption>
+          </figure>
+          <figure class="gallery-item glass-card" data-full="./assets/media/02-workspace.png" data-caption="Workspace IDE — Explorer, Local Monaco Editor &amp; PTY Terminal">
+            <img src="./assets/media/02-workspace.png" alt="SHIPFAST Workspace IDE" loading="lazy" />
+            <figcaption>Workspace IDE &amp; PTY Terminal</figcaption>
+          </figure>
+          <figure class="gallery-item glass-card" data-full="./assets/media/06-workflows.png" data-caption="Visual Workflows — Drag-and-Drop DAG Pipeline">
+            <img src="./assets/media/06-workflows.png" alt="SHIPFAST Visual Workflows" loading="lazy" />
+            <figcaption>Visual Workflows DAG</figcaption>
+          </figure>
+          <figure class="gallery-item glass-card" data-full="./assets/media/04-verification.png" data-caption="Verification — Real Test/Build Gates &amp; Static Security Scanner">
+            <img src="./assets/media/04-verification.png" alt="SHIPFAST Verification Center" loading="lazy" />
+            <figcaption>Verification &amp; Quality Gates</figcaption>
+          </figure>
+          <figure class="gallery-item glass-card" data-full="./assets/media/05-git.png" data-caption="Git Control — Status, Unified Diffs, Branches &amp; Stashes">
+            <img src="./assets/media/05-git.png" alt="SHIPFAST Git Control" loading="lazy" />
+            <figcaption>Native Git Source Control</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- System Requirements, Installation & Security -->
+      <section id="install" class="section container">
+        <div class="section-header">
+          <span class="section-eyebrow">Install &amp; Verify Safely</span>
+          <h2>Windows Installer &amp; Security Verification</h2>
+          <p>
+            One-click installation via NSIS with clear SHA-256 verification and transparent
+            security boundaries.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="glass-card install-card">
+            <h3>1. System Requirements</h3>
+            <ul class="clean-list">
+              <li><strong>OS:</strong> Windows 10 (19041+) or Windows 11, 64-bit (<code>x86_64</code>)</li>
+              <li><strong>Runtime:</strong> Microsoft Edge WebView2 (bootstrapped automatically if absent)</li>
+              <li><strong>Toolchain:</strong> Git CLI on <code>PATH</code> recommended for repository &amp; Git features</li>
+              <li><strong>AI:</strong> Optional local Ollama or your own OpenAI / Anthropic / Gemini API key</li>
+            </ul>
+
+            <h3 class="mt-20">2. Windows Installation Steps</h3>
+            <ol class="clean-list numbered">
+              <li>Click <strong>Download for Windows</strong> above to fetch the latest <code>-setup.exe</code> NSIS installer directly from GitHub Releases.</li>
+              <li>(Recommended) Verify the file&apos;s SHA-256 hash against <code>SHA256SUMS.txt</code> from the release page.</li>
+              <li>Run the installer. It installs cleanly for your user account without polluting system directories and adds a Start Menu shortcut.</li>
+            </ol>
+          </div>
+
+          <div class="glass-card install-card security-notice">
+            <h3>Security &amp; SmartScreen Notice</h3>
+            <p class="notice-callout">
+              Because SHIPFAST is an independent open-source project without a paid EV Authenticode
+              certificate yet, Windows SmartScreen may show an <em>&ldquo;Unknown publisher&rdquo;</em> prompt on
+              new releases until reputation builds. Always verify the SHA-256 hash first:
+            </p>
+
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>PowerShell Verification Command</span>
+                <button type="button" id="copy-hash-cmd" class="btn btn-ghost btn-xs">
+                  Copy
+                </button>
+              </div>
+              <pre><code id="hash-cmd-text">Get-FileHash "$HOME\Downloads\SHIPFAST-windows-x64-setup.exe" -Algorithm SHA256</code></pre>
+            </div>
+
+            <div id="expected-sha-wrap" class="sha-expected" hidden>
+              <span>Expected Latest Installer SHA-256:</span>
+              <code id="expected-sha-value"></code>
+            </div>
+
+            <h3 class="mt-20">Build From Source (Windows / Linux / macOS)</h3>
+            <div class="code-box">
+              <pre><code>git clone https://github.com/CodeByArnob/SHIPFAST.git
+cd SHIPFAST
+npm install
+npx tauri build</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Release Notes & Changelog -->
+      <section id="changelog" class="section container">
+        <div class="section-header">
+          <span class="section-eyebrow">Transparent Release History</span>
+          <h2>Latest Release &amp; Changelog</h2>
+          <p>Synchronized directly with GitHub Releases and <code>CHANGELOG.md</code>.</p>
+        </div>
+
+        <div class="changelog-layout">
+          <div class="glass-card release-notes-card">
+            <div class="release-card-top">
+              <div>
+                <span class="pill pill-accent" id="live-tag-badge">Latest Release</span>
+                <h3 id="live-release-title">SHIPFAST Desktop Release</h3>
+              </div>
+              <a
+                id="live-release-url"
+                href="https://github.com/CodeByArnob/SHIPFAST/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                View on GitHub ↗
+              </a>
+            </div>
+            <div id="live-release-notes" class="release-notes-body">
+              Checking latest release notes from GitHub Releases...
+            </div>
+          </div>
+
+          <div class="glass-card changelog-card" id="changelog-entries">
+            Loading changelog entries...
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer glass-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-inline">
+            <img src="./assets/brand/shipfast-logo.png" alt="SHIPFAST" width="24" height="24" />
+            <strong>SHIPFAST</strong>
+          </div>
+          <p>
+            Open-source AI-native software engineering &amp; delivery desktop workspace.
+            Plan intelligently. Build autonomously. Verify everything. Ship confidently.
+          </p>
+          <p class="copyright">MIT License • Copyright &copy; 2026 Arnob</p>
+        </div>
+
+        <div>
+          <h4>Product &amp; Downloads</h4>
+          <ul>
+            <li><a href="#top">Download Windows (.exe)</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+            <li><a href="#install">System Requirements</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST#readme" target="_blank" rel="noopener noreferrer">README</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">System Architecture</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/docs/SPECIFICATION.md" target="_blank" rel="noopener noreferrer">Product Specification</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Security &amp; Community</h4>
+          <ul>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
+            <li><a href="https://github.com/CodeByArnob/SHIPFAST/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Screenshot Lightbox -->
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+      <div class="lightbox-card glass-card">
+        <div class="lightbox-head">
+          <span id="lightbox-caption"></span>
+          <button type="button" id="lightbox-close" class="btn btn-ghost btn-xs" aria-label="Close preview">
+            Close ✕
+          </button>
+        </div>
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

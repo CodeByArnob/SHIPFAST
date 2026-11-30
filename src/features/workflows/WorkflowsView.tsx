@@ -232,6 +232,7 @@ const nodeTypes = {
 
 export function WorkflowsView({ project }: { project: Project | null }) {
   const qc = useQueryClient();
+  const theme = useAppStore((s) => s.theme);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
   const pushToast = useAppStore((s) => s.pushToast);
 
@@ -798,7 +799,10 @@ export function WorkflowsView({ project }: { project: Project | null }) {
             nodeTypes={nodeTypes}
             connectionMode={ConnectionMode.Strict}
             isValidConnection={isValidConnection}
-            connectionLineStyle={{ stroke: "#818cf8", strokeWidth: 2.5 }}
+            connectionLineStyle={{
+              stroke: theme === "daylight" ? "#4f46e5" : "#818cf8",
+              strokeWidth: 2.5,
+            }}
             snapToGrid
             snapGrid={[16, 16]}
             onNodesChange={((changes) =>
@@ -824,9 +828,19 @@ export function WorkflowsView({ project }: { project: Project | null }) {
             }}
             fitView
           >
-            <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
+            <Background
+              variant={BackgroundVariant.Dots}
+              gap={20}
+              size={1.25}
+              color={theme === "daylight" ? "rgba(79, 70, 229, 0.22)" : "rgba(148, 163, 184, 0.25)"}
+            />
             <Controls />
-            <MiniMap />
+            <MiniMap
+              nodeColor={theme === "daylight" ? "#6366f1" : "#818cf8"}
+              maskColor={
+                theme === "daylight" ? "rgba(248, 250, 255, 0.65)" : "rgba(6, 9, 19, 0.68)"
+              }
+            />
             {nodes.length === 0 && (
               <Panel position="top-center" className="mt-16">
                 <div className="glass-surface-modal rounded-[var(--radius-lg)] p-6 text-center max-w-md space-y-3">

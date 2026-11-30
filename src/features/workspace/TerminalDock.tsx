@@ -76,6 +76,27 @@ export function TerminalDock({ projectId }: { projectId: string }) {
     };
   }, []);
 
+  const xtermTheme = (mode: string) =>
+    mode === "daylight"
+      ? {
+          background: "#ffffff",
+          foreground: "#0b1120",
+          cursor: "#4f46e5",
+          selectionBackground: "rgba(79, 70, 229, 0.16)",
+        }
+      : {
+          background: "#060913",
+          foreground: "#e2e8f0",
+          cursor: "#818cf8",
+        };
+
+  useEffect(() => {
+    const nextTheme = xtermTheme(theme);
+    for (const inst of instancesRef.current.values()) {
+      inst.term.options.theme = nextTheme;
+    }
+  }, [theme]);
+
   // Mount xterm instances when activeId changes
   useEffect(() => {
     const container = containerRef.current;
@@ -97,18 +118,7 @@ export function TerminalDock({ projectId }: { projectId: string }) {
         fontFamily: '"JetBrains Mono", "Cascadia Code", Consolas, monospace',
         fontSize: 12,
         cursorBlink: true,
-        theme:
-          theme === "daylight"
-            ? {
-                background: "#f8fafc",
-                foreground: "#0f172a",
-                cursor: "#4f46e5",
-              }
-            : {
-                background: "#060913",
-                foreground: "#e2e8f0",
-                cursor: "#818cf8",
-              },
+        theme: xtermTheme(theme),
       });
       const fit = new FitAddon();
       term.loadAddon(fit);

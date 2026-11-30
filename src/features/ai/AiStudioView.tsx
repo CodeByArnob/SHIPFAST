@@ -320,7 +320,7 @@ export function AiStudioView({ project }: { project: Project | null }) {
                 <button
                   type="button"
                   onClick={() => toggleContextFile(f)}
-                  className="hover:text-white cursor-pointer"
+                  className="hover:text-[var(--text-primary)] cursor-pointer"
                   aria-label={`Remove ${f} from context`}
                 >
                   <X className="w-2.5 h-2.5" />

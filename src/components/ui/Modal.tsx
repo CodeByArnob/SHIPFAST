@@ -36,7 +36,7 @@ export function Modal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 glass-backdrop backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"

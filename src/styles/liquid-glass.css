@@ -22,6 +22,48 @@
   -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(160%);
 }
 
+[data-theme="daylight"] .glass-surface {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.25) 55%,
+    rgba(235, 245, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+}
+
+[data-theme="daylight"] .glass-surface-elevated {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.38) 55%,
+    rgba(236, 246, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+
+[data-theme="daylight"] .glass-surface-modal {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(252, 254, 255, 0.65) 100%
+  );
+  backdrop-filter: blur(32px) saturate(195%);
+  -webkit-backdrop-filter: blur(32px) saturate(195%);
+}
+
+[data-reduced-transparency="true"][data-theme="daylight"] .glass-surface,
+[data-reduced-transparency="true"][data-theme="daylight"] .glass-surface-elevated,
+[data-reduced-transparency="true"][data-theme="daylight"] .glass-surface-modal {
+  background-image: none;
+}
+
+.glass-backdrop {
+  background-color: var(--backdrop-scrim);
+}
+
 .glass-edge-top {
   position: relative;
 }
@@ -41,6 +83,15 @@
     radial-gradient(900px 520px at 14% -8%, var(--bg-ambient-1), transparent 65%),
     radial-gradient(760px 460px at 88% 8%, var(--bg-ambient-2), transparent 60%),
     radial-gradient(640px 420px at 50% 105%, var(--bg-ambient-3), transparent 65%);
+}
+
+[data-theme="daylight"] .ambient-backdrop {
+  background-color: #fafcff;
+  background-image:
+    radial-gradient(1100px 640px at 12% -6%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(920px 580px at 90% 4%, rgba(99, 102, 241, 0.14), transparent 58%),
+    radial-gradient(840px 520px at 50% 108%, rgba(168, 85, 247, 0.09), transparent 62%),
+    radial-gradient(780px 520px at 42% 38%, rgba(255, 255, 255, 0.92), transparent 72%);
 }
 
 .tabular-nums {

@@ -17,7 +17,7 @@ An open-source, local-first, AI-native software engineering and delivery desktop
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?logo=typescript&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Local%20Persistence-0f172a?logo=sqlite&logoColor=white)
 
-[Quick Start](#quick-start) • [Features](#core-capabilities) • [Screenshots](#screenshots) • [Architecture](#architecture) • [Releases](https://github.com/CodeByArnob/SHIPFAST/releases) • [Contributing](CONTRIBUTING.md)
+[Project Website](https://codebyarnob.github.io/SHIPFAST/) • [Download Windows (.exe)](https://github.com/CodeByArnob/SHIPFAST/releases/latest/download/SHIPFAST-windows-x64-setup.exe) • [Features](#core-capabilities) • [Screenshots](#screenshots) • [Architecture](#architecture) • [Releases](https://github.com/CodeByArnob/SHIPFAST/releases) • [Contributing](CONTRIBUTING.md)
 
 <br />
 
@@ -207,7 +207,10 @@ npx tauri build
 
 ## Releases & Downloads
 
-Pre-built binaries and checksums (`SHA256SUMS.txt`) are published on the [GitHub Releases](https://github.com/CodeByArnob/SHIPFAST/releases) page.
+- **Official Download Page**: [https://codebyarnob.github.io/SHIPFAST/](https://codebyarnob.github.io/SHIPFAST/)
+- **Direct Windows Installer (`.exe`)**: [Download Latest SHIPFAST Windows Setup](https://github.com/CodeByArnob/SHIPFAST/releases/latest/download/SHIPFAST-windows-x64-setup.exe)
+- **All Platform Bundles & Checksums (`SHA256SUMS.txt`)**: [GitHub Releases](https://github.com/CodeByArnob/SHIPFAST/releases)
+
 See [CHANGELOG.md](CHANGELOG.md) for release notes across versions.
 
 ---

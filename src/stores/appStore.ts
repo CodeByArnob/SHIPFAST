@@ -1,4 +1,6 @@
 import { create } from "zustand";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { isTauriRuntime } from "../lib/tauri";
 import type { NavSection, ThemeMode } from "../types/domain";
 
 export interface EditorTab {
@@ -75,6 +77,15 @@ export function applyThemeAttributes(
   root.setAttribute("data-theme", theme);
   root.setAttribute("data-reduced-transparency", String(reducedTransparency));
   root.setAttribute("data-reduced-motion", String(reducedMotion));
+
+  if (isTauriRuntime()) {
+    try {
+      const win = getCurrentWindow();
+      void win.setTheme(theme === "daylight" ? "light" : "dark").catch(() => {});
+    } catch {
+      // Ignore outside full Tauri window context (e.g. mocked test runtimes)
+    }
+  }
 }
 
 export const useAppStore = create<AppStoreState>((set) => ({

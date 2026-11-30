@@ -10,7 +10,7 @@ interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-[var(--surface-hover)] text-[var(--text-secondary)] border-[var(--border-subtle)]",
+  neutral: "bg-[var(--surface-glass-2)] text-[var(--text-secondary)] border-[var(--border-subtle)]",
   accent: "bg-[var(--accent-indigo-soft)] text-[var(--accent-indigo)] border-[var(--accent-indigo)]/30",
   success: "bg-[var(--status-success-soft)] text-[var(--status-success)] border-[var(--status-success)]/30",
   warning: "bg-[var(--status-warning-soft)] text-[var(--status-warning)] border-[var(--status-warning)]/30",

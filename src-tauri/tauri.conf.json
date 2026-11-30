@@ -29,12 +29,34 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "Arnob",
+    "homepage": "https://codebyarnob.github.io/SHIPFAST/",
+    "copyright": "Copyright (c) 2026 Arnob",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "category": "DeveloperTool",
+    "shortDescription": "Open-source AI-native software development and delivery desktop workspace.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "allowDowngrades": true,
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "compression": "lzma",
+        "startMenuFolder": "SHIPFAST"
+      }
+    }
   }
 }

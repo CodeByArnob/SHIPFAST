@@ -4,9 +4,17 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and publish (e.g. v0.1.0)"
+        required: true
+        type: string
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   verify:
@@ -30,19 +38,19 @@ jobs:
       - run: cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
       - run: cargo test --manifest-path src-tauri/Cargo.toml
 
-  build-and-publish:
-    name: Build Release Bundle (${{ matrix.platform }})
+  build-bundles:
+    name: Build Installers (${{ matrix.platform }})
     needs: verify
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: windows-latest
-            args: ""
+            osName: windows
           - platform: ubuntu-latest
-            args: ""
+            osName: linux
           - platform: macos-latest
-            args: ""
+            osName: macos
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -60,12 +68,114 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential pkg-config libssl-dev libdbus-1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev patchelf libsecret-1-dev
       - run: npm ci
-      - uses: tauri-apps/tauri-action@v0
+      - name: Build Tauri production bundles
+        env:
+          NO_STRIP: "true"
+        run: npx tauri build
+      - name: Collect Windows installers cleanly
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          New-Item -ItemType Directory -Force -Path staging | Out-Null
+          $nsis = Get-ChildItem src-tauri/target/release/bundle/nsis -Filter "*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $nsis) { throw "NSIS setup .exe installer was not produced!" }
+          Copy-Item $nsis.FullName "staging/SHIPFAST-$tag-windows-x64-setup.exe"
+          Copy-Item $nsis.FullName "staging/SHIPFAST-windows-x64-setup.exe"
+          $msi = Get-ChildItem src-tauri/target/release/bundle/msi -Filter "*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($msi) {
+            Copy-Item $msi.FullName "staging/SHIPFAST-$tag-windows-x64.msi"
+          }
+          Get-ChildItem staging
+      - name: Collect Linux & macOS bundles cleanly
+        if: matrix.platform != 'windows-latest'
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG="$RELEASE_TAG"
+          mkdir -p staging
+          if [ "${{ matrix.osName }}" = "linux" ]; then
+            APPIMG=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' | head -n 1 || true)
+            DEB=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' | head -n 1 || true)
+            [ -n "$APPIMG" ] && cp "$APPIMG" "staging/SHIPFAST-${TAG}-linux-x86_64.AppImage"
+            [ -n "$DEB" ] && cp "$DEB" "staging/SHIPFAST-${TAG}-linux-amd64.deb"
+          elif [ "${{ matrix.osName }}" = "macos" ]; then
+            ARCH=$(uname -m)
+            DMG=$(find src-tauri/target/release/bundle/dmg -maxdepth 1 -name '*.dmg' | head -n 1 || true)
+            [ -n "$DMG" ] && cp "$DMG" "staging/SHIPFAST-${TAG}-macos-${ARCH}.dmg"
+          fi
+          ls -lh staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ matrix.osName }}
+          path: staging/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-release:
+    name: Publish GitHub Release & Checksums
+    needs: build-bundles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Download built installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: bundle-*
+          path: release-assets
+          merge-multiple: true
+      - name: Verify Windows .exe installer, compute SHA-256 checksums, and publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG="$RELEASE_TAG"
+          cd release-assets
+          if [ ! -s "SHIPFAST-windows-x64-setup.exe" ] || [ ! -s "SHIPFAST-${TAG}-windows-x64-setup.exe" ]; then
+            echo "Required Windows .exe installer missing!"
+            ls -la
+            exit 1
+          fi
+          sha256sum SHIPFAST-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cd ..
+
+          node .github/scripts/build-release-notes.mjs "$TAG" release-assets/SHA256SUMS.txt release-notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --title "SHIPFAST ${TAG}" --notes-file release-notes.md --draft=false --prerelease=false --latest
+          else
+            gh release create "$TAG" release-assets/* --title "SHIPFAST ${TAG}" --notes-file release-notes.md --latest
+          fi
+
+  deploy-pages:
+    name: Update GitHub Pages Download Site
+    needs: publish-release
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Sync website release metadata
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/prepare-pages.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "SHIPFAST ${{ github.ref_name }}"
-          releaseDraft: true
-          prerelease: false
-          args: ${{ matrix.args }}
+          path: website
+      - id: deployment
+        uses: actions/deploy-pages@v4

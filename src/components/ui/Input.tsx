@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const fieldBase =
-  "bg-[var(--surface-input)] border border-[var(--border-glass)] rounded-[var(--radius-sm)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-ring focus:border-[var(--border-focus)] transition-colors";
+  "bg-[var(--surface-input)] border border-[var(--border-input,var(--border-glass))] rounded-[var(--radius-sm)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] focus-ring focus:border-[var(--border-focus)] transition-colors";
 
 function withWidth(className: string): string {
   return /(?:^|\s)(?:[a-z]+:)*w-/.test(className) ? className : `w-full ${className}`;

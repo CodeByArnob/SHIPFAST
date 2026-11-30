@@ -46,7 +46,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none focus-ring disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.985] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center whitespace-nowrap shrink-0 font-medium transition-all duration-150 cursor-pointer select-none focus-ring disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.985] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...rest}
     >
       {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" /> : icon}
