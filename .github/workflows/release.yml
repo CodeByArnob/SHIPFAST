@@ -113,7 +113,7 @@ jobs:
             [ -n "$DMG" ] && cp "$DMG" "staging/SHIPFAST-${TAG}-macos-${ARCH}.dmg"
           fi
           ls -lh staging
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bundle-${{ matrix.osName }}
           path: staging/*
