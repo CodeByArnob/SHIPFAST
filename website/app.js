@@ -57,9 +57,16 @@ function renderInlineRich(text) {
 }
 
 function renderReleaseData(release) {
-  const heroBtn = document.getElementById("hero-download-btn");
-  const navBtn = document.getElementById("nav-download-btn");
+  const downloadIds = [
+    "hero-download-btn",
+    "nav-download-btn",
+    "mobile-download-btn",
+    "footer-download-btn",
+    "footer-direct-exe",
+  ];
+
   const versionPill = document.getElementById("hero-version-pill");
+  const heroSub = document.getElementById("hero-download-sub");
   const metaVersion = document.getElementById("meta-version");
   const metaAsset = document.getElementById("meta-asset");
   const metaSizeDate = document.getElementById("meta-size-date");
@@ -72,9 +79,12 @@ function renderReleaseData(release) {
   const liveNotes = document.getElementById("live-release-notes");
   const hashCmdEl = document.getElementById("hash-cmd-text");
 
+  const setAllDownloadUrls = (url) => {
+    downloadIds.forEach((id) => document.getElementById(id)?.setAttribute("href", url));
+  };
+
   if (!release || !release.available) {
-    heroBtn?.setAttribute("href", FALLBACK_INSTALLER_URL);
-    navBtn?.setAttribute("href", FALLBACK_INSTALLER_URL);
+    setAllDownloadUrls(FALLBACK_INSTALLER_URL);
     if (liveNotes) {
       liveNotes.textContent =
         "Visit the GitHub Releases page for the latest published Windows installer, platform packages, and verified SHA-256 checksums.";
@@ -89,18 +99,22 @@ function renderReleaseData(release) {
   const installerUrl = winInstaller?.browserDownloadUrl || release.fallbackInstallerUrl || FALLBACK_INSTALLER_URL;
   const installerName = winInstaller?.name || "SHIPFAST-windows-x64-setup.exe";
 
-  heroBtn?.setAttribute("href", installerUrl);
-  navBtn?.setAttribute("href", installerUrl);
+  setAllDownloadUrls(installerUrl);
+
+  const sizeText = formatBytes(winInstaller?.size);
+  const dateText = formatDate(release.publishedAt);
 
   if (versionPill) versionPill.textContent = `Latest Stable: ${release.tagName}`;
+  if (heroSub) {
+    heroSub.textContent = [release.tagName, "Windows 10/11 x64", sizeText]
+      .filter(Boolean)
+      .join(" • ");
+  }
   if (metaVersion) metaVersion.textContent = release.tagName;
   if (metaAsset) metaAsset.textContent = installerName;
   if (hashCmdEl) {
     hashCmdEl.textContent = `Get-FileHash "$HOME\\Downloads\\${installerName}" -Algorithm SHA256`;
   }
-
-  const sizeText = formatBytes(winInstaller?.size);
-  const dateText = formatDate(release.publishedAt);
   if (metaSizeDate) {
     metaSizeDate.textContent = [sizeText, dateText].filter(Boolean).join(" • ") || "Published on GitHub";
   }
@@ -167,7 +181,6 @@ function renderReleaseData(release) {
 }
 
 async function hydrateLatestRelease() {
-  // 1. Load build-time snapshot first (real GitHub Release data if present, never fabricated)
   try {
     const snapRes = await fetch("./data/latest-release.json", { cache: "no-cache" });
     if (snapRes.ok) {
@@ -178,7 +191,6 @@ async function hydrateLatestRelease() {
     // ignore
   }
 
-  // 2. Refresh directly from GitHub Releases API for always-up-to-date release telemetry
   try {
     const res = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
@@ -243,19 +255,29 @@ async function loadChangelog() {
   }
 }
 
-// Theme switcher (Midnight Glass <-> Daylight Glass)
 function setupThemeToggle() {
   const root = document.documentElement;
   const btn = document.getElementById("theme-toggle");
-  const icon = document.getElementById("theme-icon");
+  const sun = document.getElementById("theme-svg-sun");
+  const moon = document.getElementById("theme-svg-moon");
   const label = document.getElementById("theme-label");
+  const urlTheme = new URLSearchParams(window.location.search).get("theme");
   const saved = localStorage.getItem("shipfast-site-theme");
-  if (saved === "daylight" || saved === "midnight") {
+  if (urlTheme === "daylight" || urlTheme === "midnight") {
+    root.setAttribute("data-theme", urlTheme);
+  } else if (saved === "daylight" || saved === "midnight") {
     root.setAttribute("data-theme", saved);
   }
   const syncLabel = () => {
     const isDay = root.getAttribute("data-theme") === "daylight";
-    if (icon) icon.textContent = isDay ? "☾" : "☀";
+    if (sun) {
+      sun.toggleAttribute("hidden", isDay);
+      sun.style.display = isDay ? "none" : "block";
+    }
+    if (moon) {
+      moon.toggleAttribute("hidden", !isDay);
+      moon.style.display = isDay ? "block" : "none";
+    }
     if (label) label.textContent = isDay ? "Midnight" : "Daylight";
   };
   syncLabel();
@@ -267,13 +289,33 @@ function setupThemeToggle() {
   });
 }
 
-// Hero preview switcher
+function setupMobileMenu() {
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-nav");
+  if (!toggle || !menu) return;
+
+  const setOpen = (open) => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle.addEventListener("click", () => setOpen(menu.hidden));
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024 && !menu.hidden) setOpen(false);
+  });
+}
+
 function setupPreviewSwitcher() {
   const img = document.getElementById("hero-preview-img");
   const tabs = document.querySelectorAll(".preview-tab");
   const map = {
     midnight: { src: "./assets/media/01-dashboard.png", alt: "SHIPFAST Midnight Glass Dashboard" },
     daylight: { src: "./assets/media/07-daylight-theme.png", alt: "SHIPFAST Daylight Glass Dashboard" },
+    workflows: { src: "./assets/media/06-workflows.png", alt: "SHIPFAST Visual Workflows DAG" },
+    workspace: { src: "./assets/media/02-workspace.png", alt: "SHIPFAST Workspace IDE & PTY Terminal" },
     demo: { src: "./assets/media/shipfast-demo.gif", alt: "SHIPFAST Live Desktop Walkthrough" },
   };
   tabs.forEach((tab) => {
@@ -292,7 +334,24 @@ function setupPreviewSwitcher() {
   });
 }
 
-// Screenshot lightbox
+function setupInstallTabs() {
+  const tabs = document.querySelectorAll(".install-tab");
+  const verifyPanel = document.getElementById("tab-panel-verify");
+  const sourcePanel = document.getElementById("tab-panel-source");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-install-tab");
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      if (verifyPanel) verifyPanel.hidden = target !== "verify";
+      if (sourcePanel) sourcePanel.hidden = target !== "source";
+    });
+  });
+}
+
 function setupLightbox() {
   const box = document.getElementById("lightbox");
   const img = document.getElementById("lightbox-img");
@@ -300,15 +359,23 @@ function setupLightbox() {
   const close = document.getElementById("lightbox-close");
   if (!box || !img || !cap) return;
 
+  const openItem = (el) => {
+    const full = el.getAttribute("data-full");
+    const text = el.getAttribute("data-caption") || "";
+    if (!full) return;
+    img.setAttribute("src", full);
+    img.setAttribute("alt", text);
+    cap.textContent = text;
+    box.hidden = false;
+  };
+
   document.querySelectorAll(".gallery-item").forEach((el) => {
-    el.addEventListener("click", () => {
-      const full = el.getAttribute("data-full");
-      const text = el.getAttribute("data-caption") || "";
-      if (!full) return;
-      img.setAttribute("src", full);
-      img.setAttribute("alt", text);
-      cap.textContent = text;
-      box.hidden = false;
+    el.addEventListener("click", () => openItem(el));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openItem(el);
+      }
     });
   });
 
@@ -324,7 +391,6 @@ function setupLightbox() {
   });
 }
 
-// Copy SHA-256 verification command
 function setupCopyCommand() {
   const btn = document.getElementById("copy-hash-cmd");
   const code = document.getElementById("hash-cmd-text");
@@ -343,7 +409,9 @@ function setupCopyCommand() {
 }
 
 setupThemeToggle();
+setupMobileMenu();
 setupPreviewSwitcher();
+setupInstallTabs();
 setupLightbox();
 setupCopyCommand();
 loadChangelog();
